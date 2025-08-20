@@ -1,0 +1,1803 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_coffeeToken",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_shopRegistry",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "AccessControlBadConfirmation",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "neededRole",
+						"type": "bytes32"
+					}
+				],
+				"name": "AccessControlUnauthorizedAccount",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ECDSAInvalidSignature",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "length",
+						"type": "uint256"
+					}
+				],
+				"name": "ECDSAInvalidSignatureLength",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "s",
+						"type": "bytes32"
+					}
+				],
+				"name": "ECDSAInvalidSignatureS",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "EnforcedPause",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ExpectedPause",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ReentrancyGuardReentrantCall",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "closer",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "customerReceived",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "shopReceived",
+						"type": "uint256"
+					}
+				],
+				"name": "ChannelClosed",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newExpiresAt",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "additionalDeposit",
+						"type": "uint256"
+					}
+				],
+				"name": "ChannelExtended",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "customer",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "shop",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "deposit",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "expiresAt",
+						"type": "uint256"
+					}
+				],
+				"name": "ChannelOpened",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "disputeId",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "raiser",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "claimedAmount",
+						"type": "uint256"
+					}
+				],
+				"name": "DisputeRaised",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "disputeId",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "customerAmount",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "shopAmount",
+						"type": "uint256"
+					}
+				],
+				"name": "DisputeResolved",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "feeType",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newFee",
+						"type": "uint256"
+					}
+				],
+				"name": "FeeUpdated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "Paused",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "shop",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "PaymentClaimed",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "role",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "previousAdminRole",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "newAdminRole",
+						"type": "bytes32"
+					}
+				],
+				"name": "RoleAdminChanged",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "role",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "sender",
+						"type": "address"
+					}
+				],
+				"name": "RoleGranted",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "bytes32",
+						"name": "role",
+						"type": "bytes32"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "sender",
+						"type": "address"
+					}
+				],
+				"name": "RoleRevoked",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "Unpaused",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "ADMIN_ROLE",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "DEFAULT_ADMIN_ROLE",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "DISPUTE_WINDOW",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "MAX_DEPOSIT",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "MAX_DURATION",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "MIN_DEPOSIT",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "MIN_DURATION",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "OPERATOR_ROLE",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "SHOP_REGISTRY_ROLE",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "channelOpenFee",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"name": "channels",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "customer",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "shop",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "deposit",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "spent",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "openedAt",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "expiresAt",
+						"type": "uint256"
+					},
+					{
+						"internalType": "enum CoffeePaymentChannel.ChannelState",
+						"name": "state",
+						"type": "uint8"
+					},
+					{
+						"internalType": "bytes32",
+						"name": "disputeId",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "signature",
+						"type": "bytes"
+					}
+				],
+				"name": "claimPayment",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					}
+				],
+				"name": "closeChannel",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "coffeeToken",
+				"outputs": [
+					{
+						"internalType": "contract CoffeeToken",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "disputeFee",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"name": "disputes",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256",
+						"name": "customerAmount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "shopAmount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "resolved",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "earlyClosePenalty",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256",
+						"name": "additionalDeposit",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "additionalTime",
+						"type": "uint256"
+					}
+				],
+				"name": "extendChannel",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "getPaymentMessageHash",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "role",
+						"type": "bytes32"
+					}
+				],
+				"name": "getRoleAdmin",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "shop",
+						"type": "address"
+					}
+				],
+				"name": "getShopActiveChannelCount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "shop",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "startIndex",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "count",
+						"type": "uint256"
+					}
+				],
+				"name": "getShopActiveChannels",
+				"outputs": [
+					{
+						"internalType": "bytes32[]",
+						"name": "",
+						"type": "bytes32[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "shop",
+						"type": "address"
+					}
+				],
+				"name": "getShopChannelHistoryCount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					}
+				],
+				"name": "getUserActiveChannelCount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "startIndex",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "count",
+						"type": "uint256"
+					}
+				],
+				"name": "getUserActiveChannels",
+				"outputs": [
+					{
+						"internalType": "bytes32[]",
+						"name": "",
+						"type": "bytes32[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					}
+				],
+				"name": "getUserChannelHistoryCount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "role",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "grantRole",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "role",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "hasRole",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "shop",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "deposit",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "duration",
+						"type": "uint256"
+					}
+				],
+				"name": "openChannel",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "pause",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "paused",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256",
+						"name": "claimedAmount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "signature",
+						"type": "bytes"
+					}
+				],
+				"name": "raiseDispute",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "role",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "address",
+						"name": "callerConfirmation",
+						"type": "address"
+					}
+				],
+				"name": "renounceRole",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "disputeId",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256",
+						"name": "customerAmount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "shopAmount",
+						"type": "uint256"
+					}
+				],
+				"name": "resolveDispute",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "disputeId",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256",
+						"name": "counterAmount",
+						"type": "uint256"
+					}
+				],
+				"name": "respondToDispute",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "role",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "revokeRole",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "newFee",
+						"type": "uint256"
+					}
+				],
+				"name": "setChannelOpenFee",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "newFee",
+						"type": "uint256"
+					}
+				],
+				"name": "setDisputeFee",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "newPenalty",
+						"type": "uint256"
+					}
+				],
+				"name": "setEarlyClosePenalty",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "disputeId",
+						"type": "bytes32"
+					}
+				],
+				"name": "settleExpiredDispute",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "shopActiveChannels",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "shopChannelHistory",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "shopRegistry",
+				"outputs": [
+					{
+						"internalType": "contract CoffeeShopRegistry",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes4",
+						"name": "interfaceId",
+						"type": "bytes4"
+					}
+				],
+				"name": "supportsInterface",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "unpause",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "userActiveChannels",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "userChannelHistory",
+				"outputs": [
+					{
+						"internalType": "bytes32",
+						"name": "",
+						"type": "bytes32"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bytes32",
+						"name": "channelId",
+						"type": "bytes32"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bytes",
+						"name": "signature",
+						"type": "bytes"
+					},
+					{
+						"internalType": "address",
+						"name": "expectedSigner",
+						"type": "address"
+					}
+				],
+				"name": "verifySignature",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					}
+				],
+				"name": "withdrawFees",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "咖啡支付通道合约，用于实现状态通道支付咖啡订单",
+			"errors": {
+				"AccessControlBadConfirmation()": [
+					{
+						"details": "The caller of a function is not the expected one. NOTE: Don't confuse with {AccessControlUnauthorizedAccount}."
+					}
+				],
+				"AccessControlUnauthorizedAccount(address,bytes32)": [
+					{
+						"details": "The `account` is missing a role."
+					}
+				],
+				"ECDSAInvalidSignature()": [
+					{
+						"details": "The signature derives the `address(0)`."
+					}
+				],
+				"ECDSAInvalidSignatureLength(uint256)": [
+					{
+						"details": "The signature has an invalid length."
+					}
+				],
+				"ECDSAInvalidSignatureS(bytes32)": [
+					{
+						"details": "The signature has an S value that is in the upper half order."
+					}
+				],
+				"EnforcedPause()": [
+					{
+						"details": "The operation failed because the contract is paused."
+					}
+				],
+				"ExpectedPause()": [
+					{
+						"details": "The operation failed because the contract is not paused."
+					}
+				],
+				"ReentrancyGuardReentrantCall()": [
+					{
+						"details": "Unauthorized reentrant call."
+					}
+				]
+			},
+			"events": {
+				"Paused(address)": {
+					"details": "Emitted when the pause is triggered by `account`."
+				},
+				"RoleAdminChanged(bytes32,bytes32,bytes32)": {
+					"details": "Emitted when `newAdminRole` is set as ``role``'s admin role, replacing `previousAdminRole` `DEFAULT_ADMIN_ROLE` is the starting admin for all roles, despite {RoleAdminChanged} not being emitted to signal this."
+				},
+				"RoleGranted(bytes32,address,address)": {
+					"details": "Emitted when `account` is granted `role`. `sender` is the account that originated the contract call. This account bears the admin role (for the granted role). Expected in cases where the role was granted using the internal {AccessControl-_grantRole}."
+				},
+				"RoleRevoked(bytes32,address,address)": {
+					"details": "Emitted when `account` is revoked `role`. `sender` is the account that originated the contract call:   - if using `revokeRole`, it is the admin role bearer   - if using `renounceRole`, it is the role bearer (i.e. `account`)"
+				},
+				"Unpaused(address)": {
+					"details": "Emitted when the pause is lifted by `account`."
+				}
+			},
+			"kind": "dev",
+			"methods": {
+				"claimPayment(bytes32,uint256,bytes)": {
+					"details": "咖啡店提取已签名的支付，允许咖啡店提取顾客授权的支付金额",
+					"params": {
+						"amount": "支付金额",
+						"channelId": "通道ID",
+						"signature": "顾客签名 业务逻辑： 1. 验证合约未被暂停 2. 验证通道状态为OPEN（开放） 3. 验证调用者是通道的店铺 4. 验证支付金额不超过通道存款 5. 验证支付金额大于当前已花费金额 6. 构建支付消息哈希，包含通道ID和支付金额 7. 构建以太坊签名消息哈希，添加前缀以符合以太坊签名标准 8. 从签名中恢复签名者地址 9. 验证签名者是通道的顾客，确保支付由顾客授权 10. 计算本次支付金额（请求金额减去当前已花费金额） 11. 更新通道的已花费金额为请求金额 12. 将本次支付金额的代币从合约地址转账给店铺 13. 通过店铺注册表合约增加店铺的交易次数 14. 触发PaymentClaimed事件，记录支付提取信息"
+					}
+				},
+				"closeChannel(bytes32)": {
+					"details": "关闭通道，允许通道参与者关闭支付通道并结算资金",
+					"params": {
+						"channelId": "通道ID 业务逻辑： 1. 验证通道状态为OPEN（开放） 2. 验证调用者是通道的顾客或店铺 3. 确定调用者是否为顾客 4. 确定通道是否已过期 5. 如果是顾客提前关闭且通道未过期且有已花费金额，计算提前关闭惩罚金额 6. 计算店铺应收金额（已花费金额加上可能的惩罚） 7. 计算顾客应退还金额（存款减去店铺应收金额） 8. 将通道状态设置为CLOSED（关闭） 9. 从顾客和店铺的活跃通道列表中移除该通道 10. 如果店铺应收金额大于0，将代币从合约地址转账给店铺 11. 如果顾客应退还金额大于0，将代币从合约地址转账给顾客 12. 触发ChannelClosed事件，记录通道关闭信息、关闭者、顾客收到金额和店铺收到金额"
+					}
+				},
+				"constructor": {
+					"details": "构造函数，初始化咖啡支付通道合约",
+					"params": {
+						"_coffeeToken": "咖啡代币合约地址",
+						"_shopRegistry": "咖啡店注册表合约地址 业务逻辑： 1. 验证传入的咖啡代币合约地址有效（不为零地址） 2. 验证传入的咖啡店注册表合约地址有效（不为零地址） 3. 设置咖啡代币合约引用，以便后续进行代币操作 4. 设置咖啡店注册表合约引用，以便验证店铺信息和更新交易计数 5. 为合约部署者分配默认管理员角色、管理员角色和操作员角色 6. 将合约初始化为暂停状态，防止在设置完成前被使用"
+					}
+				},
+				"extendChannel(bytes32,uint256,uint256)": {
+					"details": "扩展通道，允许顾客延长通道时间和/或增加存款金额",
+					"params": {
+						"additionalDeposit": "追加存款",
+						"additionalTime": "追加时间 业务逻辑： 1. 验证合约未被暂停 2. 验证通道状态为OPEN（开放） 3. 验证调用者是通道的顾客 4. 验证通道尚未过期 5. 验证至少有一个更改（追加存款或追加时间大于0） 6. 如果有追加存款，验证新总存款不超过上限 7. 如果有追加存款，从顾客地址收取追加存款金额的代币，转移到合约地址 8. 如果有追加存款，更新通道的存款金额，增加追加存款 9. 如果有追加时间，验证追加时间不超过最大时间限制 10. 如果有追加时间，验证新总时间不超过最大持续时间 11. 如果有追加时间，更新通道的过期时间，增加追加时间 12. 触发ChannelExtended事件，记录通道扩展信息和新过期时间",
+						"channelId": "通道ID"
+					}
+				},
+				"getPaymentMessageHash(bytes32,uint256)": {
+					"details": "获取支付消息哈希，允许任何人获取特定通道和金额的支付消息哈希",
+					"params": {
+						"amount": "支付金额",
+						"channelId": "通道ID"
+					},
+					"returns": {
+						"_0": "消息哈希 业务逻辑： 1. 构建支付消息哈希，包含通道ID和支付金额 2. 返回计算得到的哈希值"
+					}
+				},
+				"getRoleAdmin(bytes32)": {
+					"details": "Returns the admin role that controls `role`. See {grantRole} and {revokeRole}. To change a role's admin, use {_setRoleAdmin}."
+				},
+				"getShopActiveChannelCount(address)": {
+					"details": "获取咖啡店当前活跃通道数量，允许任何人获取特定咖啡店的活跃通道数量",
+					"params": {
+						"shop": "咖啡店地址"
+					},
+					"returns": {
+						"_0": "活跃通道数量 业务逻辑： 1. 返回指定咖啡店的活跃通道列表长度"
+					}
+				},
+				"getShopActiveChannels(address,uint256,uint256)": {
+					"details": "获取咖啡店活跃通道，允许任何人获取特定咖啡店的活跃通道ID列表（分页）",
+					"params": {
+						"count": "数量",
+						"shop": "咖啡店地址",
+						"startIndex": "起始索引"
+					},
+					"returns": {
+						"_0": "通道ID数组 业务逻辑： 1. 获取指定咖啡店的活跃通道列表 2. 计算分页结束索引，确保不超过列表长度 3. 创建结果数组，遍历活跃通道列表，从起始索引开始获取指定数量的通道ID 4. 返回活跃通道ID数组"
+					}
+				},
+				"getShopChannelHistoryCount(address)": {
+					"details": "获取咖啡店历史通道数量，允许任何人获取特定咖啡店的历史通道数量",
+					"params": {
+						"shop": "咖啡店地址"
+					},
+					"returns": {
+						"_0": "历史通道数量 业务逻辑： 1. 返回指定咖啡店的历史通道记录列表长度"
+					}
+				},
+				"getUserActiveChannelCount(address)": {
+					"details": "获取用户当前活跃通道数量，允许任何人获取特定用户的活跃通道数量",
+					"params": {
+						"user": "用户地址"
+					},
+					"returns": {
+						"_0": "活跃通道数量 业务逻辑： 1. 返回指定用户的活跃通道列表长度"
+					}
+				},
+				"getUserActiveChannels(address,uint256,uint256)": {
+					"details": "获取用户活跃通道，允许任何人获取特定用户的活跃通道ID列表（分页）",
+					"params": {
+						"count": "数量",
+						"startIndex": "起始索引",
+						"user": "用户地址"
+					},
+					"returns": {
+						"_0": "通道ID数组 业务逻辑： 1. 获取指定用户的活跃通道列表 2. 计算分页结束索引，确保不超过列表长度 3. 创建结果数组，遍历活跃通道列表，从起始索引开始获取指定数量的通道ID 4. 返回活跃通道ID数组"
+					}
+				},
+				"getUserChannelHistoryCount(address)": {
+					"details": "获取用户历史通道数量，允许任何人获取特定用户的历史通道数量",
+					"params": {
+						"user": "用户地址"
+					},
+					"returns": {
+						"_0": "历史通道数量 业务逻辑： 1. 返回指定用户的历史通道记录列表长度"
+					}
+				},
+				"grantRole(bytes32,address)": {
+					"details": "Grants `role` to `account`. If `account` had not been already granted `role`, emits a {RoleGranted} event. Requirements: - the caller must have ``role``'s admin role. May emit a {RoleGranted} event."
+				},
+				"hasRole(bytes32,address)": {
+					"details": "Returns `true` if `account` has been granted `role`."
+				},
+				"openChannel(address,uint256,uint256)": {
+					"details": "创建支付通道，允许顾客为特定咖啡店创建支付通道并存入代币",
+					"params": {
+						"deposit": "存款金额",
+						"duration": "通道持续时间（秒） 业务逻辑： 1. 验证合约未被暂停 2. 验证咖啡店地址已注册并处于活跃状态，通过调用注册表合约的isActiveShop方法 3. 验证存款金额在允许范围内（不小于最小存款，不大于最大存款） 4. 验证通道持续时间在允许范围内（不小于最短时间，不大于最长时间） 5. 生成唯一的通道ID，基于顾客地址、店铺地址、当前时间戳和区块号的哈希值 6. 验证该通道ID尚未存在，确保ID的唯一性 7. 如果开通道费用大于0，从顾客地址收取开通道费用，转移到合约地址 8. 从顾客地址收取存款金额的代币，转移到合约地址 9. 创建新的通道记录，包含顾客地址、店铺地址、存款金额、初始已花费金额、打开时间、过期时间、通道状态和争议ID 10. 将通道状态设置为OPEN（开放） 11. 将通道ID添加到顾客和店铺的活跃通道列表中 12. 将通道ID添加到顾客和店铺的历史通道记录中 13. 通过店铺注册表合约增加店铺的交易次数 14. 触发ChannelOpened事件，记录通道创建信息和过期时间 15. 返回生成的通道ID",
+						"shop": "咖啡店地址"
+					}
+				},
+				"pause()": {
+					"details": "暂停合约，允许管理员角色暂停合约功能 业务逻辑： 1. 验证调用者具有管理员角色 2. 调用内部函数暂停合约，禁用某些功能如创建通道和支付提取"
+				},
+				"paused()": {
+					"details": "Returns true if the contract is paused, and false otherwise."
+				},
+				"raiseDispute(bytes32,uint256,bytes)": {
+					"details": "提出争议，允许通道参与者对支付金额提出争议",
+					"params": {
+						"channelId": "通道ID",
+						"claimedAmount": "声称的金额",
+						"signature": "对方签名（可选） 业务逻辑： 1. 验证合约未被暂停 2. 验证通道状态为OPEN（开放） 3. 验证调用者是通道的顾客或店铺 4. 验证声称的金额不超过通道存款 5. 确定调用者是否为顾客 6. 如果提供了签名，构建支付消息哈希，包含通道ID和声称金额 7. 如果提供了签名，构建以太坊签名消息哈希，添加前缀以符合以太坊签名标准 8. 如果提供了签名，从签名中恢复签名者地址 9. 如果提供了签名且调用者是顾客，验证签名者是店铺 10. 如果提供了签名且调用者是店铺，验证签名者是顾客 11. 如果争议费用大于0，从调用者地址收取争议费用，转移到合约地址 12. 生成唯一的争议ID，基于通道ID、调用者地址、声称金额和当前时间戳的哈希值 13. 将通道状态设置为DISPUTED（争议中） 14. 将通道的争议ID设置为生成的争议ID 15. 如果调用者是顾客，创建争议记录，设置顾客声称金额和店铺当前已花费金额 16. 如果调用者是店铺，创建争议记录，设置店铺声称金额和顾客应退还金额 17. 设置争议提交时间为当前时间，标记为未解决 18. 触发DisputeRaised事件，记录争议提出信息和声称金额"
+					}
+				},
+				"renounceRole(bytes32,address)": {
+					"details": "Revokes `role` from the calling account. Roles are often managed via {grantRole} and {revokeRole}: this function's purpose is to provide a mechanism for accounts to lose their privileges if they are compromised (such as when a trusted device is misplaced). If the calling account had been revoked `role`, emits a {RoleRevoked} event. Requirements: - the caller must be `callerConfirmation`. May emit a {RoleRevoked} event."
+				},
+				"resolveDispute(bytes32,uint256,uint256)": {
+					"details": "解决争议，允许操作员角色解决通道争议",
+					"params": {
+						"customerAmount": "分配给顾客的金额",
+						"disputeId": "争议ID",
+						"shopAmount": "分配给店铺的金额 业务逻辑： 1. 验证调用者具有操作员角色 2. 验证争议尚未解决 3. 验证通道状态为DISPUTED（争议中） 4. 验证分配给顾客和店铺的总金额不超过通道存款 5. 更新争议的顾客和店铺分配金额 6. 调用内部函数解决争议，执行资金分配和通道关闭"
+					}
+				},
+				"respondToDispute(bytes32,uint256)": {
+					"details": "响应争议，允许通道另一方响应已提出的争议",
+					"params": {
+						"counterAmount": "反方声称的金额 业务逻辑： 1. 验证合约未被暂停 2. 验证争议尚未解决 3. 验证通道状态为DISPUTED（争议中） 4. 验证争议ID与通道的争议ID匹配 5. 确定调用者是否为顾客 6. 验证调用者是正确的响应方（如果提出争议的是顾客，则响应方应为店铺，反之亦然） 7. 如果调用者是顾客，更新争议的顾客声称金额 8. 如果调用者是店铺，更新争议的店铺声称金额 9. 检查双方声称金额是否一致，如果一致则自动解决争议",
+						"disputeId": "争议ID"
+					}
+				},
+				"revokeRole(bytes32,address)": {
+					"details": "Revokes `role` from `account`. If `account` had been granted `role`, emits a {RoleRevoked} event. Requirements: - the caller must have ``role``'s admin role. May emit a {RoleRevoked} event."
+				},
+				"setChannelOpenFee(uint256)": {
+					"details": "设置开通道费用，允许管理员角色更新开通道费用",
+					"params": {
+						"newFee": "新费用 业务逻辑： 1. 验证调用者具有管理员角色 2. 更新开通道费用为新值 3. 触发FeeUpdated事件，记录开通道费用更新信息"
+					}
+				},
+				"setDisputeFee(uint256)": {
+					"details": "设置争议费用，允许管理员角色更新争议费用",
+					"params": {
+						"newFee": "新费用 业务逻辑： 1. 验证调用者具有管理员角色 2. 更新争议费用为新值 3. 触发FeeUpdated事件，记录争议费用更新信息"
+					}
+				},
+				"setEarlyClosePenalty(uint256)": {
+					"details": "设置提前关闭惩罚比例，允许管理员角色更新提前关闭惩罚比例",
+					"params": {
+						"newPenalty": "新惩罚比例（百分比） 业务逻辑： 1. 验证调用者具有管理员角色 2. 验证新惩罚比例不超过20% 3. 更新提前关闭惩罚比例为新值 4. 触发FeeUpdated事件，记录提前关闭惩罚比例更新信息"
+					}
+				},
+				"settleExpiredDispute(bytes32)": {
+					"details": "结束过期争议，允许任何人结束已过争议窗口期的争议",
+					"params": {
+						"disputeId": "争议ID 业务逻辑： 1. 验证争议尚未解决 2. 验证通道状态为DISPUTED（争议中） 3. 验证当前时间已超过争议提交时间加上争议窗口期 4. 设置默认解决方案，将通道存款平均分配给顾客和店铺 5. 调用内部函数解决争议，执行资金分配和通道关闭"
+					}
+				},
+				"supportsInterface(bytes4)": {
+					"details": "See {IERC165-supportsInterface}."
+				},
+				"unpause()": {
+					"details": "取消暂停，允许管理员角色恢复合约功能 业务逻辑： 1. 验证调用者具有管理员角色 2. 调用内部函数恢复合约，重新启用被暂停的功能"
+				},
+				"verifySignature(bytes32,uint256,bytes,address)": {
+					"details": "验证支付签名，允许任何人验证特定通道和金额的支付签名是否有效",
+					"params": {
+						"amount": "支付金额",
+						"channelId": "通道ID",
+						"expectedSigner": "预期签名者",
+						"signature": "签名"
+					},
+					"returns": {
+						"_0": "签名是否有效 业务逻辑： 1. 构建支付消息哈希，包含通道ID和支付金额 2. 构建以太坊签名消息哈希，添加前缀以符合以太坊签名标准 3. 从签名中恢复签名者地址 4. 比较恢复的签名者地址与预期签名者地址是否一致 5. 返回签名验证结果"
+					}
+				},
+				"withdrawFees(address,uint256,address)": {
+					"details": "提取手续费和未领取的资金，允许管理员角色提取合约中的代币",
+					"params": {
+						"amount": "提取金额",
+						"recipient": "接收者地址 业务逻辑： 1. 验证调用者具有管理员角色 2. 验证接收者地址有效（不为零地址） 3. 如果提取的是咖啡代币，使用咖啡代币合约的转账方法将指定金额从合约地址转到接收者地址 4. 如果提取的是其他代币，使用标准ERC20转账方法将指定金额从合约地址转到接收者地址",
+						"token": "代币地址"
+					}
+				}
+			},
+			"title": "CoffeePaymentChannel",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/CoffeePaymentChannel.sol": "CoffeePaymentChannel"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"@openzeppelin/contracts/access/AccessControl.sol": {
+			"keccak256": "0xc1bebdee8943bd5e9ef1e0f2e63296aa1dd4171a66b9e74d0286220e891e1458",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://928cf2f0042c606f3dcb21bd8a272573f462a215cd65285d2d6b407f31e9bd67",
+				"dweb:/ipfs/QmWGxjckno6sfjHPX5naPnsfsyisgy4PJDf46eLw9umfpx"
+			]
+		},
+		"@openzeppelin/contracts/access/IAccessControl.sol": {
+			"keccak256": "0x4d9a2b261b56a1e4a37bb038151dec98b952fed16de2bdfdda27e38e2b12b530",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f724110f7aeb6151af800ab8c12e6060b29bda9e013f0ccb331eb754d6a7cbf0",
+				"dweb:/ipfs/QmUcjzCZpxtUPdEThtAzE1f9LvuJiUGZxTdH9N6bHrb5Cf"
+			]
+		},
+		"@openzeppelin/contracts/interfaces/draft-IERC6093.sol": {
+			"keccak256": "0x880da465c203cec76b10d72dbd87c80f387df4102274f23eea1f9c9b0918792b",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://399594cd8bb0143bc9e55e0f1d071d0d8c850a394fb7a319d50edd55d9ed822b",
+				"dweb:/ipfs/QmbPZzgtT6LEm9CMqWfagQFwETbV1ztpECBB1DtQHrKiRz"
+			]
+		},
+		"@openzeppelin/contracts/token/ERC20/ERC20.sol": {
+			"keccak256": "0x41f6b3b9e030561e7896dbef372b499cc8d418a80c3884a4d65a68f2fdc7493a",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://80b0992a11b2fd1f75ced2971696d07bbd1d19ce6761dd50d8b6d48aa435f42a",
+				"dweb:/ipfs/QmZDe5xd2gXHjVEjv9t8C1KQ68K5T8qFwdinwQgmP3rF3x"
+			]
+		},
+		"@openzeppelin/contracts/token/ERC20/IERC20.sol": {
+			"keccak256": "0xe06a3f08a987af6ad2e1c1e774405d4fe08f1694b67517438b467cecf0da0ef7",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://df6f0c459663c9858b6cba2cda1d14a7d05a985bed6d2de72bd8e78c25ee79db",
+				"dweb:/ipfs/QmeTTxZ7qVk9rjEv2R4CpCwdf8UMCcRqDNMvzNxHc3Fnn9"
+			]
+		},
+		"@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol": {
+			"keccak256": "0x2659248df25e34000ed214b3dc8da2160bc39874c992b477d9e2b1b3283dc073",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c345af1b0e7ea28d1216d6a04ab28f5534a5229b9edf9ca3cd0e84950ae58d26",
+				"dweb:/ipfs/QmY63jtSrYpLRe8Gj1ep2vMDCKxGNNG3hnNVKBVnrs2nmA"
+			]
+		},
+		"@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol": {
+			"keccak256": "0x70f2f713b13b7ce4610bcd0ac9fec0f3cc43693b043abcb8dc40a42a726eb330",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c13d13304ac79a83ab1c30168967d19e2203342ebbd6a9bbce4db7550522dcbf",
+				"dweb:/ipfs/QmeN5jKMN2vw5bhacr6tkg78afbTTZUeaacNHqjWt4Ew1r"
+			]
+		},
+		"@openzeppelin/contracts/utils/Arrays.sol": {
+			"keccak256": "0x55a4fdb408e3db950b48f4a6131e538980be8c5f48ee59829d92d66477140cd6",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://3e1ad251e692822ce1494135a4ecb5b97c19b90aa82418fd2959ce32017953fd",
+				"dweb:/ipfs/QmT6N7mf6heZYhY2BAQ5kwZp9o3SXzGVdkMqUszx67WRDN"
+			]
+		},
+		"@openzeppelin/contracts/utils/Comparators.sol": {
+			"keccak256": "0x302eecd8cf323b4690e3494a7d960b3cbce077032ab8ef655b323cdd136cec58",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://49ba706f1bc476d68fe6c1fad75517acea4e9e275be0989b548e292eb3a3eacd",
+				"dweb:/ipfs/QmeBpvcdGWzWMKTQESUCEhHgnEQYYATVwPxLMxa6vMT7jC"
+			]
+		},
+		"@openzeppelin/contracts/utils/Context.sol": {
+			"keccak256": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://6a708e8a5bdb1011c2c381c9a5cfd8a9a956d7d0a9dc1bd8bcdaf52f76ef2f12",
+				"dweb:/ipfs/Qmax9WHBnVsZP46ZxEMNRQpLQnrdE4dK8LehML1Py8FowF"
+			]
+		},
+		"@openzeppelin/contracts/utils/Panic.sol": {
+			"keccak256": "0xf7fe324703a64fc51702311dc51562d5cb1497734f074e4f483bfb6717572d7a",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c6a5ff4f9fd8649b7ee20800b7fa387d3465bd77cf20c2d1068cd5c98e1ed57a",
+				"dweb:/ipfs/QmVSaVJf9FXFhdYEYeCEfjMVHrxDh5qL4CGkxdMWpQCrqG"
+			]
+		},
+		"@openzeppelin/contracts/utils/Pausable.sol": {
+			"keccak256": "0xdb484371dfbb848cb6f5d70464e9ac9b2900e4164ead76bbce4fef0b44bcc68f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f9d6f6f6600a2bec622f699081b58350873b5e63ce05464d17d674a290bb8a7c",
+				"dweb:/ipfs/QmQKVzSQY1PM3Bid4QhgVVZyx6B4Jx7XgaQzLKHj38vJz8"
+			]
+		},
+		"@openzeppelin/contracts/utils/ReentrancyGuard.sol": {
+			"keccak256": "0x11a5a79827df29e915a12740caf62fe21ebe27c08c9ae3e09abe9ee3ba3866d3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://3cf0c69ab827e3251db9ee6a50647d62c90ba580a4d7bbff21f2bea39e7b2f4a",
+				"dweb:/ipfs/QmZiKwtKU1SBX4RGfQtY7PZfiapbbu6SZ9vizGQD9UHjRA"
+			]
+		},
+		"@openzeppelin/contracts/utils/SlotDerivation.sol": {
+			"keccak256": "0x67672e4ca1dafdcc661d4eba8475cfac631fa0933309258e3af7644b92e1fb26",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://30192451f05ea5ddb0c18bd0f9003f098505836ba19c08a9c365adf829454da2",
+				"dweb:/ipfs/QmfCuZSCTyCdFoSKn7MSaN6hZksnQn9ZhrZDAdRTCbwGu2"
+			]
+		},
+		"@openzeppelin/contracts/utils/StorageSlot.sol": {
+			"keccak256": "0xcf74f855663ce2ae00ed8352666b7935f6cddea2932fdf2c3ecd30a9b1cd0e97",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://9f660b1f351b757dfe01438e59888f31f33ded3afcf5cb5b0d9bf9aa6f320a8b",
+				"dweb:/ipfs/QmarDJ5hZEgBtCmmrVzEZWjub9769eD686jmzb2XpSU1cM"
+			]
+		},
+		"@openzeppelin/contracts/utils/cryptography/ECDSA.sol": {
+			"keccak256": "0x69f54c02b7d81d505910ec198c11ed4c6a728418a868b906b4a0cf29946fda84",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8e25e4bdb7ae1f21d23bfee996e22736fc0ab44cfabedac82a757b1edc5623b9",
+				"dweb:/ipfs/QmQdWQvB6JCP9ZMbzi8EvQ1PTETqkcTWrbcVurS7DKpa5n"
+			]
+		},
+		"@openzeppelin/contracts/utils/introspection/ERC165.sol": {
+			"keccak256": "0xddce8e17e3d3f9ed818b4f4c4478a8262aab8b11ed322f1bf5ed705bb4bd97fa",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8084aa71a4cc7d2980972412a88fe4f114869faea3fefa5436431644eb5c0287",
+				"dweb:/ipfs/Qmbqfs5dRdPvHVKY8kTaeyc65NdqXRQwRK7h9s5UJEhD1p"
+			]
+		},
+		"@openzeppelin/contracts/utils/introspection/IERC165.sol": {
+			"keccak256": "0x79796192ec90263f21b464d5bc90b777a525971d3de8232be80d9c4f9fb353b8",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f6fda447a62815e8064f47eff0dd1cf58d9207ad69b5d32280f8d7ed1d1e4621",
+				"dweb:/ipfs/QmfDRc7pxfaXB2Dh9np5Uf29Na3pQ7tafRS684wd3GLjVL"
+			]
+		},
+		"@openzeppelin/contracts/utils/math/Math.sol": {
+			"keccak256": "0x1225214420c83ebcca88f2ae2b50f053aaa7df7bd684c3e878d334627f2edfc6",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://6c5fab4970634f9ab9a620983dc1c8a30153981a0b1a521666e269d0a11399d3",
+				"dweb:/ipfs/QmVRnBC575MESGkEHndjujtR7qub2FzU9RWy9eKLp4hPZB"
+			]
+		},
+		"@openzeppelin/contracts/utils/math/SafeCast.sol": {
+			"keccak256": "0x195533c86d0ef72bcc06456a4f66a9b941f38eb403739b00f21fd7c1abd1ae54",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b1d578337048cad08c1c03041cca5978eff5428aa130c781b271ad9e5566e1f8",
+				"dweb:/ipfs/QmPFKL2r9CBsMwmUqqdcFPfHZB2qcs9g1HDrPxzWSxomvy"
+			]
+		},
+		"@openzeppelin/contracts/utils/structs/EnumerableSet.sol": {
+			"keccak256": "0xecd5f3c702f549fb88555e44e5f2415a4dfd6db09081aec7e98c26b6a3739c06",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ed40e907a6d80458a0556a609d0d3991d718c20f9f1f21475e5ec739af523231",
+				"dweb:/ipfs/QmejkwADsZRxkusNU94sswMJfpLrbq8RkJTbNccUEQpc7Y"
+			]
+		},
+		"contracts/CoffeePaymentChannel.sol": {
+			"keccak256": "0x5c6ba042d4ddf91dd5a40162b88990e86ffd548bae6ee9bd6a841c061d9b7e2d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://5c2cd9b5b56aa0e4f4b6baf06f26373084442ed19e6dbdbe65c1af0c19adb595",
+				"dweb:/ipfs/QmSkBdoSetDzwqh9qZRqALJKDzZnUVgrnVc5jhfLWMSVyQ"
+			]
+		},
+		"contracts/CoffeeShopRegistry.sol": {
+			"keccak256": "0x70c5d206c55eb3266c1e0293b04375fee355a369dd30e89367c82569b25b836d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://e33a0d29e800a7dc90597501d0685af3b6ca55f546b7c78959e5f0b47a099f55",
+				"dweb:/ipfs/QmNjRJ7ppNGp5vc5T3QpssLjqVRu8X1ES2oGdvAndzVUP8"
+			]
+		},
+		"contracts/CoffeeToken.sol": {
+			"keccak256": "0xe68f26994f3202aa5b5df004051a3be0ef78487f6b4cdf1a2a0e121e610140c1",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://bb27b2d8ac40faef25fa71f602c8566a4e81365b2fa295a06cd80d8c8bb3cffc",
+				"dweb:/ipfs/QmQBh7TaN8jmdmXWxJqvXcWc7xG6N4p8kJbEVGmdjrFifJ"
+			]
+		}
+	},
+	"version": 1
+}
